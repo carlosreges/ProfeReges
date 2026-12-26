@@ -250,13 +250,40 @@
         document.getElementById('password-error').style.display = 'block';
       }
     }
-    
+
     // Permitir presionar Enter
     document.getElementById('clases-password')?.addEventListener('keypress', function (e) {
         if (e.key === 'Enter') {
             checkPassword();
         }
     });
+    
+    // Filtrar hub de clases
+    function filterHub() {
+      const subject = document.getElementById('filter-subject').value;
+      const format = document.getElementById('filter-format').value;
+      const items = document.querySelectorAll('.hub-item');
+
+      items.forEach(item => {
+        const itemSubject = item.getAttribute('data-subject');
+        const itemFormat = item.getAttribute('data-format');
+
+        let matchSubject = (subject === 'all' || itemSubject === subject);
+        let matchFormat = (format === 'all' || itemFormat === format || itemFormat === 'mixed');
+
+        if (matchSubject && matchFormat) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    function resetFilters() {
+      document.getElementById('filter-subject').value = 'all';
+      document.getElementById('filter-format').value = 'all';
+      filterHub();
+    }
   </script>
 
 </body>

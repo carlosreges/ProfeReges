@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graficador Interactivo de Funciones</title>
+  <!-- Librerías externas vía CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .contenedor-graficador {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+    .controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .grupo-input {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 240px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0 12px;
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+    .grupo-input:focus-within {
+      border-color: #2563eb;
+    }
+    .etiqueta-fx {
+      font-weight: 700;
+      color: #2563eb;
+      margin-right: 8px;
+      font-size: 1.05rem;
+    }
+    input[type="text"] {
+      border: none;
+      outline: none;
+      width: 100%;
+      padding: 10px 0;
+      font-size: 1rem;
+      font-family: monospace;
+    }
+    .rango {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+    .rango input {
+      width: 65px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+      text-align: center;
+      font-family: monospace;
+    }
+    button {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+    .mensaje-error {
+      color: #dc2626;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      min-height: 1.2em;
+    }
+    #grafico {
+      width: 100%;
+      height: 450px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="contenedor-graficador">
+  <div class="controles">
+    <div class="grupo-input">
+      <span class="etiqueta-fx">f(x) =</span>
+      <input type="text" id="funcionInput" value="(2x - 1) / (-x + 3)" placeholder="Ej: (2x-1)/(-x+3), x^2 - 4, sin(x)">
+    </div>
+
+    <div class="rango">
+      <label for="xMin">x:</label>
+      <input type="number" id="xMin" value="-10" step="1">
+      <span>a</span>
+      <input type="number" id="xMax" value="10" step="1">
+    </div>
+
+    <button onclick="graficar()">Graficar</button>
+  </div>
+
+  <div id="errorMsg" class="mensaje-error"></div>
+  <div id="grafico"></div>
+</div>
+
+<script>
+  function graficar() {
+    const exprStr = document.getElementById('funcionInput').value.trim();
+    const xMin = parseFloat(document.getElementById('xMin').value);
+    const xMax = parseFloat(document.getElementById('xMax').value);
+    const errorEl = document.getElementById('errorMsg');
+    errorEl.textContent = '';
+
+    if (!exprStr) {
+      errorEl.textContent = 'Por favor, ingresá una expresión matemática.';
+      return;
+    }
+    if (isNaN(xMin) || isNaN(xMax) || xMin >= xMax) {
+      errorEl.textContent = 'El rango de X debe ser válido (mínimo menor que máximo).';
+      return;
+    }
+
+    let comp;
+    try {
+      comp = math.compile(exprStr);
+      comp.evaluate({ x: 1 });
+    } catch (err) {
+      errorEl.textContent = 'Error en la fórmula. Revisá los paréntesis o los operadores (ej. 2*x o 2x).';
+      return;
+    }
+
+    const puntos = 1200;
+    const paso = (xMax - xMin) / puntos;
+    const xs = [];
+    const ys = [];
+
+    for (let i = 0; i <= puntos; i++) {
+      const x = Number((xMin + i * paso).toFixed(4));
+      let y;
+      try {
+        y = comp.evaluate({ x });
+      } catch {
+        y = null;
+      }
+
+      // Evita unir ramas cuando hay saltos bruscos (asíntotas verticales)
+      if (typeof y !== 'number' || !isFinite(y) || Math.abs(y) > 100) {
+        xs.push(x);
+        ys.push(null);
+      } else if (ys.length > 0 && ys[ys.length - 1] !== null && Math.abs(y - ys[ys.length - 1]) > 25) {
+        xs.push(x);
+        ys.push(null);
+      } else {
+        xs.push(x);
+        ys.push(Number(y.toFixed(4)));
+      }
+    }
+
+    const traza = {
+      x: xs,
+      y: ys,
+      mode: 'lines',
+      name: `f(x) = ${exprStr}`,
+      line: { color: '#2563eb', width: 2.5 },
+      connectgaps: false,
+      hovertemplate: '<b>Dominio (x):</b> %{x}<br><b>Imagen f(x):</b> %{y}<extra></extra>'
+    };
+
+    const layout = {
+      margin: { t: 20, r: 20, b: 45, l: 50 },
+      hovermode: 'closest',
+      xaxis: {
+        title: 'Dominio (x)',
+        range: [xMin, xMax],
+        zeroline: true,
+        zerolinecolor: '#64748b',
+        zerolinewidth: 1.5,
+        gridcolor: '#e2e8f0'
+      },
+      yaxis: {
+        title: 'Imagen f(x)',
+        range: [-10, 10],
+        zeroline: true,
+        zerolinecolor: '#64748b',
+        zerolinewidth: 1.5,
+        gridcolor: '#e2e8f0'
+      },
+      plot_bgcolor: '#ffffff',
+      paper_bgcolor: '#ffffff'
+    };
+
+    const config = {
+      responsive: true,
+      displaylogo: false,
+      modeBarButtonsToRemove: ['lasso2d', 'select2d']
+    };
+
+    Plotly.newPlot('grafico', [traza], layout, config);
+  }
+
+  // Permitir presionar Enter para graficar
+  document.getElementById('funcionInput').addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') graficar();
+  });
+
+  // Dibujar función inicial al cargar
+  window.onload = graficar;
+</script>
+</body>
+</html>

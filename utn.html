@@ -51,6 +51,20 @@
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <link href="assets/css/style.css" rel="stylesheet">
+  <!-- MathJax para fórmulas matemáticas en LaTeX -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 
 <body class="landing-page">
@@ -119,19 +133,79 @@
           </div>
           <div class="col-lg-7">
             <p class="eyebrow">CONTENIDOS DEL EXAMEN</p>
-            <h3 class="landing-h2">¿Qué trabajamos?</h3>
+            <h3 class="landing-h2">Temarios de los Exámenes de Ingreso</h3>
             <ul class="landing-list">
-              <li><i class="bx bx-calculator"></i><span><strong>Matemáticas:</strong> aritmética, álgebra, funciones, geometría y trigonometría al nivel del examen.</span></li>
-              <li><i class="bx bx-atom"></i><span><strong>Física:</strong> cinemática, dinámica, energía y los ejercicios típicos de ingreso.</span></li>
-              <li><i class="bx bx-test-tube"></i><span><strong>Química:</strong> modelo atómico, tabla periódica, enlaces y estequiometría básica.</span></li>
-              <li><i class="bx bx-book-open"></i><span><strong>Comprensión lectora:</strong> lectura veloz, ideas principales e interpretación de consignas.</span></li>
-              <li><i class="bx bx-time"></i><span><strong>Manejo del tiempo:</strong> técnicas para rendir con límite de tiempo sin quedarte a mitad de camino.</span></li>
-              <li><i class="bx bx-target-lock"></i><span><strong>Simulacros completos:</strong> exámenes de práctica con corrección y análisis de errores.</span></li>
+              <li><i class="bx bx-calculator"></i><span><strong>Matemática:</strong> Conjuntos numéricos, expresiones algebraicas, ecuaciones e inecuaciones, funciones (lineal, cuadrática, exponencial, logarítmica y trigonométrica), trigonometría y geometría.</span></li>
+              <li><i class="bx bx-atom"></i><span><strong>Física:</strong> Cinemática (MRU, MRUV, caída libre y tiro vertical), Dinámica (Leyes de Newton, fuerzas y rozamiento), Estática, Trabajo, Energía y Potencia.</span></li>
+              <li><i class="bx bx-time"></i><span><strong>Manejo del tiempo y estrategias:</strong> Técnicas para resolver con límite de tiempo y evitar bloqueos en el examen.</span></li>
+              <li><i class="bx bx-target-lock"></i><span><strong>Simulacros y práctica intensiva:</strong> Exámenes de práctica con el formato real de ingreso UTN, corrección detallada y análisis de errores.</span></li>
             </ul>
           </div>
         </div>
       </div>
     </section><!-- End Contenidos -->
+
+    <!-- ======= Mini-Diagnóstico Interactivo ======= -->
+    <section class="landing-section section-bg">
+      <div class="container">
+        <div class="section-title">
+          <p class="eyebrow">MINI-DIAGNÓSTICO RÁPIDO</p>
+          <h2>Poné a prueba tu nivel inicial</h2>
+          <p>Respondé estas 4 preguntas rápidas (2 de Matemática y 2 de Física) para evaluar tu punto de partida antes del ingreso a la UTN.</p>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="card p-4 shadow-sm border-0 rounded-4">
+              <form id="utn-diagnostic-form">
+                <!-- Q1 Math -->
+                <div class="mb-4">
+                  <label class="form-label fw-bold text-primary">1. (Matemática - Expresiones Algebraicas Fraccionarias)</label>
+                  <p class="text-muted mb-2 small">Simplifica la siguiente fracción algebraica de nivel de ingreso:</p>
+                  
+                  <div class="p-3 bg-white rounded border text-center my-2 shadow-sm">
+                    $$\frac{p - 6 + \frac{22}{2p + 3}}{p - 5 + \frac{11}{2p + 3}}$$
+                  </div>
+
+                  <div class="form-check mt-3"><input class="form-check-input" type="radio" name="utn_q1" value="a"> <label class="form-check-label">a) $\frac{p - 6}{p - 5}$</label></div>
+                  <div class="form-check"><input class="form-check-input" type="radio" name="utn_q1" value="b"> <label class="form-check-label">b) $\frac{2p - 1}{2p + 1}$</label></div>
+                  <div class="form-check"><input class="form-check-input" type="radio" name="utn_q1" value="c"> <label class="form-check-label">c) $\frac{p + 1}{p - 1}$</label></div>
+                </div>
+
+                <!-- Q2 Math -->
+                <div class="mb-4">
+                  <label class="form-label fw-bold text-primary">2. (Matemática - Ecuación Logarítmica)</label>
+                  <p class="text-muted mb-2 small">Halla el conjunto solución de la ecuación: <strong>$\log_2(x - 1) + \log_2(x + 2) = 2$</strong></p>
+                  <div class="form-check"><input class="form-check-input" type="radio" name="utn_q2" value="a"> <label class="form-check-label">a) $S = \{2\}$</label></div>
+                  <div class="form-check"><input class="form-check-input" type="radio" name="utn_q2" value="b"> <label class="form-check-label">b) $S = \{3\}$</label></div>
+                  <div class="form-check"><input class="form-check-input" type="radio" name="utn_q2" value="c"> <label class="form-check-label">c) $S = \{-2, 3\}$</label></div>
+                </div>
+
+                <!-- Q3 Physics -->
+                <div class="mb-4">
+                  <label class="form-label fw-bold text-primary">3. (Física - Cinemática Avanzada)</label>
+                  <p class="text-muted mb-2 small">Un móvil $A$ parte del reposo con aceleración $a = 2\text{ m/s}^2$. En el mismo instante, un móvil $B$ pasa con velocidad constante $v = 20\text{ m/s}$ en el mismo sentido. ¿A qué distancia del punto de partida se encuentran?</p>
+                  <div class="form-check"><input class="form-check-input" type="radio" name="utn_q3" value="a"> <label class="form-check-label">a) $100\text{ m}$</label></div>
+                  <div class="form-check"><input class="form-check-input" type="radio" name="utn_q3" value="b"> <label class="form-check-label">b) $200\text{ m}$</label></div>
+                  <div class="form-check"><input class="form-check-input" type="radio" name="utn_q3" value="c"> <label class="form-check-label">c) $400\text{ m}$</label></div>
+                </div>
+
+                <!-- Q4 Physics -->
+                <div class="mb-4">
+                  <label class="form-label fw-bold text-primary">4. (Física - Dinámica)</label>
+                  <p class="text-muted mb-2 small">Un cuerpo de $m = 5\text{ kg}$ se desliza sobre una superficie horizontal sin rozamiento impulsado por una fuerza constante de $F = 20\text{ N}$. Partiendo del reposo, ¿qué velocidad adquiere a los $t = 4\text{ s}$?</p>
+                  <div class="form-check"><input class="form-check-input" type="radio" name="utn_q4" value="a"> <label class="form-check-label">a) $8\text{ m/s}$</label></div>
+                  <div class="form-check"><input class="form-check-input" type="radio" name="utn_q4" value="b"> <label class="form-check-label">b) $16\text{ m/s}$</label></div>
+                  <div class="form-check"><input class="form-check-input" type="radio" name="utn_q4" value="c"> <label class="form-check-label">c) $20\text{ m/s}$</label></div>
+                </div>
+
+                <button type="button" onclick="checkUtnDiagnostic()" class="btn btn-primary w-100 py-2">Evaluar Mis Respuestas</button>
+              </form>
+              <div id="utn-diagnostic-result" class="alert mt-4 text-center" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- End Mini-Diagnóstico Interactivo -->
 
     <!-- ======= Aula virtual ======= -->
     <section class="landing-section section-bg">
@@ -195,22 +269,7 @@
       </div>
     </section><!-- End Para quién y FAQ -->
 
-    <!-- ======= Otras materias ======= -->
-    <section class="landing-section section-bg">
-      <div class="container">
-        <div class="section-title">
-          <p class="eyebrow">MÁS PROPUESTAS</p>
-          <h2>¿Buscás otra materia?</h2>
-        </div>
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-4"><article class="private-class-card"><i class="bx bx-calculator"></i><h3>Matemáticas</h3><p>Aritmética, álgebra, geometría, trigonometría y razonamiento.</p><a class="private-class-link" href="matematicas.html">Ver propuesta <i class="bx bx-right-arrow-alt"></i></a></article></div>
-          <div class="col-md-6 col-lg-4"><article class="private-class-card"><i class="bx bx-book-open"></i><h3>Lengua</h3><p>Gramática, ortografía, redacción y análisis de textos.</p><a class="private-class-link" href="lengua.html">Ver propuesta <i class="bx bx-right-arrow-alt"></i></a></article></div>
-          <div class="col-md-6 col-lg-4"><article class="private-class-card"><i class="bx bx-book-reader"></i><h3>Latín</h3><p>Declinaciones, verbos, sintaxis y traducción desde cero.</p><a class="private-class-link" href="latin.html">Ver propuesta <i class="bx bx-right-arrow-alt"></i></a></article></div>
-          <div class="col-md-6 col-lg-4"><article class="private-class-card"><i class="bx bx-atom"></i><h3>Física</h3><p>Cinemática, dinámica, energía y electricidad paso a paso.</p><a class="private-class-link" href="fisica.html">Ver propuesta <i class="bx bx-right-arrow-alt"></i></a></article></div>
-          <div class="col-md-6 col-lg-4"><article class="private-class-card"><i class="bx bx-test-tube"></i><h3>Química</h3><p>Modelo atómico, tabla periódica, estequiometría y más.</p><a class="private-class-link" href="quimica.html">Ver propuesta <i class="bx bx-right-arrow-alt"></i></a></article></div>
-        </div>
-      </div>
-    </section><!-- End Otras materias -->
+
 
     <!-- ======= CTA ======= -->
     <section class="landing-cta">
@@ -237,6 +296,34 @@
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/color-modes.js"></script>
+
+  <script>
+    function checkUtnDiagnostic() {
+      const q1 = document.querySelector('input[name="utn_q1"]:checked');
+      const q2 = document.querySelector('input[name="utn_q2"]:checked');
+      const q3 = document.querySelector('input[name="utn_q3"]:checked');
+      const q4 = document.querySelector('input[name="utn_q4"]:checked');
+      const resultBox = document.getElementById('utn-diagnostic-result');
+
+      if (!q1 || !q2 || !q3 || !q4) {
+        resultBox.className = 'alert alert-warning mt-4';
+        resultBox.innerText = 'Por favor, responde las 4 preguntas para ver tu resultado.';
+        resultBox.style.display = 'block';
+        return;
+      }
+
+      let score = 0;
+      if (q1.value === 'b') score++; // (2p - 1) / (2p + 1)
+      if (q2.value === 'a') score++; // S = {2}
+      if (q3.value === 'c') score++; // 400 m
+      if (q4.value === 'b') score++; // 16 m/s
+
+      resultBox.className = score >= 3 ? 'alert alert-success mt-4' : 'alert alert-info mt-4';
+      resultBox.innerHTML = `<strong>¡Resultado del diagnóstico!</strong> Obtuviste ${score} de 4 aciertos.<br>` +
+        (score === 4 ? '¡Excelente base para arrancar el ingreso a la UTN!' : 'Con nuestro plan personalizado reforzaremos los temas clave para llegar con total seguridad.');
+      resultBox.style.display = 'block';
+    }
+  </script>
 </body>
 
 </html>

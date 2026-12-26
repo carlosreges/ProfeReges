@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>África y Sudamérica: Clave Rítmica | Prof. Carlos Reges</title>
+  <link href="../../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../../assets/css/style.css" rel="stylesheet">
+  <style>
+    body { background-color: #f8f9fa; color: #1C354E; font-family: 'Open Sans', sans-serif; padding-bottom: 40px; }
+    .activity-header { background: #1C354E; color: white; padding: 25px 0; margin-bottom: 30px; border-radius: 0 0 15px 15px; }
+    .card { border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-radius: 12px; margin-bottom: 20px; }
+    @media print { .no-print { display: none !important; } body { background: white; color: black; } }
+  </style>
+</head>
+<body>
+  <div class="activity-header">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap">
+      <div>
+        <h3 class="mb-1">Cultura y Música: África y Sudamérica</h3>
+        <p class="mb-0 text-white-50">Prof. Carlos Reges | Conexiones Rítmicas e Históricas</p>
+      </div>
+      <div class="no-print mt-2 mt-md-0">
+        <button onclick="window.print()" class="btn btn-warning btn-sm me-2"><i class="fa fa-print"></i> Imprimir</button>
+        <a href="../../clases.html" class="btn btn-outline-light btn-sm"><i class="fa fa-arrow-left"></i> Volver al Hub</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card p-4 mb-4 no-print">
+      <h5 class="mb-3">Datos del Estudiante</h5>
+      <div class="row g-3">
+        <div class="col-md-6"><input type="text" id="student-name" class="form-control" placeholder="Nombre y Apellido"></div>
+        <div class="col-md-6"><input type="text" id="student-course" class="form-control" placeholder="Curso / Colegio"></div>
+      </div>
+    </div>
+
+    <div class="card p-4">
+      <h4 class="text-primary mb-3">Cuestionario de Ritmos Afroamericanos</h4>
+      <p class="text-muted">Explora la influencia de las matrices rítmicas africanas en la música popular sudamericana.</p>
+      <form id="mus-form">
+        <div class="mb-3">
+          <label class="form-label fw-bold">1. ¿Qué elemento rítmico compartido caracteriza a gran parte de la música afroamericana y folclórica?</label>
+          <div class="form-check"><input class="form-check-input" type="radio" name="q1" value="a"> <label class="form-check-label">La sincopación y la clave ternaria/binaria de origen subsahariano.</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="q1" value="b"> <label class="form-check-label">El metrónomo estricto sin variaciones acentuales.</label></div>
+        </div>
+        <button type="button" onclick="checkMus()" class="btn btn-primary">Verificar Respuesta</button>
+      </form>
+      <div id="mus-result" class="alert mt-3" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script>
+    function checkMus() {
+      const q1 = document.querySelector('input[name="q1"]:checked');
+      const name = document.getElementById('student-name').value || 'Estudiante';
+      const box = document.getElementById('mus-result');
+
+      if (!q1) { box.className = 'alert alert-warning mt-3'; box.innerText = 'Selecciona una respuesta.'; box.style.display = 'block'; return; }
+      let correct = q1.value === 'a';
+      box.className = correct ? 'alert alert-success mt-3' : 'alert alert-warning mt-3';
+      box.innerHTML = correct ? `<strong>¡Excelente, ${name}!</strong> Respuesta correcta.` : `<strong>Revisa, ${name}.</strong> La sincopación y la clave rítmica son fundamentales en este legado.`;
+      box.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

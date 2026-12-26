@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caso, Número y Género | Prof. Carlos Reges</title>
+  <link href="../../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../../assets/css/style.css" rel="stylesheet">
+  <style>
+    body { background-color: #f8f9fa; color: #1C354E; font-family: 'Open Sans', sans-serif; padding-bottom: 40px; }
+    .activity-header { background: #1C354E; color: white; padding: 25px 0; margin-bottom: 30px; border-radius: 0 0 15px 15px; }
+    .card { border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-radius: 12px; margin-bottom: 20px; }
+    @media print { .no-print { display: none !important; } body { background: white; color: black; } }
+  </style>
+</head>
+<body>
+  <div class="activity-header">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap">
+      <div>
+        <h3 class="mb-1">Análisis Morfológico: Caso, Número y Género</h3>
+        <p class="mb-0 text-white-50">Prof. Carlos Reges | Práctica Gramatical</p>
+      </div>
+      <div class="no-print mt-2 mt-md-0">
+        <button onclick="window.print()" class="btn btn-warning btn-sm me-2"><i class="fa fa-print"></i> Imprimir</button>
+        <a href="../../clases.html" class="btn btn-outline-light btn-sm"><i class="fa fa-arrow-left"></i> Volver al Hub</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card p-4 mb-4 no-print">
+      <h5 class="mb-3">Datos del Estudiante</h5>
+      <div class="row g-3">
+        <div class="col-md-6"><input type="text" id="student-name" class="form-control" placeholder="Nombre y Apellido"></div>
+        <div class="col-md-6"><input type="text" id="student-course" class="form-control" placeholder="Curso / Colegio"></div>
+      </div>
+    </div>
+
+    <div class="card p-4">
+      <h4 class="text-primary mb-3">Práctica de Análisis</h4>
+      <p class="text-muted">Indica las características morfológicas de la palabra dada en latín.</p>
+      <div class="p-3 bg-light rounded border mb-3">
+        <h5>Palabra: <em class="text-danger">puellis</em></h5>
+      </div>
+      <form id="morfo-form">
+        <div class="mb-3">
+          <label class="form-label fw-bold">Caso:</label>
+          <input type="text" class="form-control" id="ans-caso" placeholder="Ej. Dativo o Ablativo">
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">Número:</label>
+          <input type="text" class="form-control" id="ans-numero" placeholder="Singular o Plural">
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">Género:</label>
+          <input type="text" class="form-control" id="ans-genero" placeholder="Masculino, Femenino o Neutro">
+        </div>
+        <button type="button" onclick="checkMorfo()" class="btn btn-primary">Evaluar Análisis</button>
+      </form>
+      <div id="morfo-result" class="alert mt-3" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script>
+    function checkMorfo() {
+      const caso = document.getElementById('ans-caso').value.trim().toLowerCase();
+      const num = document.getElementById('ans-numero').value.trim().toLowerCase();
+      const gen = document.getElementById('ans-genero').value.trim().toLowerCase();
+      const name = document.getElementById('student-name').value || 'Estudiante';
+      const box = document.getElementById('morfo-result');
+
+      let correct = (caso.includes('dativo') || caso.includes('ablativo')) && num.includes('plural') && gen.includes('femenino');
+      box.className = correct ? 'alert alert-success mt-3' : 'alert alert-warning mt-3';
+      box.innerHTML = correct ? `<strong>¡Excelente, ${name}!</strong> Análisis correcto (Dativo/Ablativo Plural Femenino).` : `<strong>Revisa, ${name}.</strong> Recuerda que 'puellis' corresponde a Dativo o Ablativo Plural Femenino de <em>puella</em>.`;
+      box.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorio de Declinaciones I y II | Prof. Carlos Reges</title>
+  <link href="../../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../../assets/css/style.css" rel="stylesheet">
+  <style>
+    body { background-color: #f8f9fa; color: #1C354E; font-family: 'Open Sans', sans-serif; padding-bottom: 40px; }
+    .activity-header { background: #1C354E; color: white; padding: 25px 0; margin-bottom: 30px; border-radius: 0 0 15px 15px; }
+    .card { border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-radius: 12px; margin-bottom: 20px; }
+    @media print { .no-print { display: none !important; } body { background: white; color: black; } }
+  </style>
+</head>
+<body>
+  <div class="activity-header">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap">
+      <div>
+        <h3 class="mb-1">Laboratorio de Declinaciones 1ª y 2ª</h3>
+        <p class="mb-0 text-white-50">Prof. Carlos Reges | Práctica Interactiva</p>
+      </div>
+      <div class="no-print mt-2 mt-md-0">
+        <button onclick="window.print()" class="btn btn-warning btn-sm me-2"><i class="fa fa-print"></i> Imprimir</button>
+        <a href="../../clases.html" class="btn btn-outline-light btn-sm"><i class="fa fa-arrow-left"></i> Volver al Hub</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card p-4 mb-4 no-print">
+      <h5 class="mb-3">Datos del Estudiante</h5>
+      <div class="row g-3">
+        <div class="col-md-6"><input type="text" id="student-name" class="form-control" placeholder="Nombre y Apellido"></div>
+        <div class="col-md-6"><input type="text" id="student-course" class="form-control" placeholder="Curso / Colegio"></div>
+      </div>
+    </div>
+
+    <div class="card p-4">
+      <h4 class="text-primary mb-3">Identificación de Casos y Desinencias</h4>
+      <p class="text-muted">Selecciona la forma correcta para cada caso y número solicitado.</p>
+
+      <form id="decl-form">
+        <div class="mb-3">
+          <label class="form-label fw-bold">1. Nominativo plural de <em>rosa, rosae</em> (1ª declinación):</label>
+          <select class="form-select" name="d1">
+            <option value="">Selecciona...</option>
+            <option value="a">rosam</option>
+            <option value="b">rosae</option>
+            <option value="c">rosis</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-bold">2. Acusativo singular de <em>dominus, domini</em> (2ª declinación masculina):</label>
+          <select class="form-select" name="d2">
+            <option value="">Selecciona...</option>
+            <option value="a">dominum</option>
+            <option value="b">domini</option>
+            <option value="c">domino</option>
+          </select>
+        </div>
+
+        <button type="button" onclick="checkDecl()" class="btn btn-primary">Comprobar Resultados</button>
+      </form>
+      <div id="decl-result" class="alert mt-3" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script>
+    function checkDecl() {
+      const d1 = document.querySelector('select[name="d1"]').value;
+      const d2 = document.querySelector('select[name="d2"]').value;
+      const name = document.getElementById('student-name').value || 'Estudiante';
+      const box = document.getElementById('decl-result');
+
+      if (!d1 || !d2) {
+        box.className = 'alert alert-warning mt-3'; box.innerText = 'Completa todos los campos.'; box.style.display = 'block'; return;
+      }
+      let score = (d1 === 'b' ? 1 : 0) + (d2 === 'a' ? 1 : 0);
+      box.className = score === 2 ? 'alert alert-success mt-3' : 'alert alert-warning mt-3';
+      box.innerHTML = `<strong>¡Excelente, ${name}!</strong> Aciertos: ${score}/2.`;
+      box.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
